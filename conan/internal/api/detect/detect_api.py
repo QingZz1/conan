@@ -458,7 +458,8 @@ def detect_default_compiler():
         gcc, gcc_version, compiler_exe = detect_gcc_compiler()
         if gcc:
             return gcc, gcc_version, compiler_exe
-        return detect_clang_compiler()
+        clang, clang_version, compiler_exe = detect_clang_compiler()
+        return clang, clang_version, compiler_exe
 
 
 def default_msvc_ide_version(version):
