@@ -643,3 +643,6 @@ def test_compose_numeric_values_scoped_pkg():
              "profile": """[conf]\nuser.var:value=8.1\nhello/*:user.var:value=10\n"""})
 
     tc.run("create . -pr=profile")
+    assert "user.var:value" in tc.out
+    assert "8.1" in tc.out
+    assert "10" in tc.out

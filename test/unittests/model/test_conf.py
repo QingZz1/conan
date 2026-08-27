@@ -276,10 +276,10 @@ def test_compose_conf_dict_updates():
 
 def test_compose_conf_numbers():
     c = ConfDefinition()
-    c.loads("user.version:value=8.1\n"
-            "foo/*:user.version:value=10")
-    assert c.get("user.version:value") == 8.1
-    assert c.get("foo/*:version:value") == 10
+    c.loads("user.var:value=8.1\n"
+            "foo/*:user.var:value=10")
+    assert c.get("user.var:value") == 8.1
+    assert c.get("foo/*:var:value") == 10
 
 
 def test_conf_get_check_type_and_default():
