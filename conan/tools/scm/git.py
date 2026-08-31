@@ -247,7 +247,7 @@ class Git:
         :param commit: Commit to checkout.
         """
         self._conanfile.output.info("Checkout: {}".format(commit))
-        self.run('checkout {}'.format(commit))
+        self.run("checkout {}".format(commit))
 
     def included_files(self):
         """
