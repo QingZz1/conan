@@ -33,4 +33,7 @@ class TestMesonBase(unittest.TestCase):
             self.assertIn("main _MSVC_LANG2014", self.t.out)
         elif platform.system() == "Linux":
             self.assertIn(f"main {arch_macro['gcc'][host_arch]} defined", self.t.out)
+        elif platform.system() == "Windows":
+            self.assertIn("main __GNUC__9", self.t.out)
+        else:
             self.assertIn("main __GNUC__9", self.t.out)
