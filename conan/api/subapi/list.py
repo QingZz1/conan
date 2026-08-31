@@ -204,7 +204,8 @@ class ListAPI:
                 rrevs = list(reversed(rrevs))  # Order older revisions first
 
             if lru and pattern.package_id is None:  # Filter LRUs
-                rrevs = [r for r in rrevs if app.cache.get_recipe_lru(r) < limit_time]
+                if rrevs:
+                    rrevs = [r for r in rrevs if app.cache.get_recipe_lru(r) < limit_time]
 
             select_bundle.add_refs(rrevs)
 
@@ -256,7 +257,11 @@ class ListAPI:
         """
         ConanOutput().info(f"Missing binary: {ref}")
         ConanOutput().info(f"With conaninfo.txt (package_id):\n{conaninfo.dumps()}")
-        conaninfo = load_binary_info(conaninfo.dumps())
+        try:
+            conaninfo = load_binary_info(conaninfo.dumps())
+        except ConanInvalidConfiguration:
+            ConanOutput().error(f"Invalid conaninfo.txt for {ref}: {conaninfo.dumps()}")
+            return
         # Collect all configurations
         candidates = []
         ConanOutput().info(f"Finding binaries in the cache")
