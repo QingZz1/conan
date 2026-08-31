@@ -22,11 +22,10 @@ def test_inject_generators_conf():
 
             def package_info(self):
                 self.generator_info = ["CMakeToolchain", MyGenerator]
-        """)})
+        """
+    )})
 
-    tc.save({"consumer/conanfile.py": GenConanfile("consumer", "0.1")
-                .with_tool_requires("tool/0.1")
-                .with_class_attribute("generators = 'VirtualBuildEnv', 'VirtualRunEnv'")})
+    tc.save({"consumer/conanfile.py": GenConanfile("consumer", "0.1").with_tool_requires("tool/0.1").with_class_attribute("generators = 'VirtualBuildEnv', 'VirtualRunEnv'")})
 
     tc.run("create tool")
     tc.run("create consumer")
