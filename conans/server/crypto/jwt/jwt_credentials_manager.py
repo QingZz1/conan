@@ -22,5 +22,8 @@ class JWTCredentialsManager:
     def get_user(self, token):
         """Gets the user from credentials object. None if no credentials.
         Can raise jwt.ExpiredSignature and jwt.DecodeError"""
-        profile = jwt.decode(token, self.secret, algorithms=["HS256"])
+        try:
+            profile = jwt.decode(token, self.secret, algorithms=["HS256"])
+        except jwt.ExpiredSignatureError:
+            return None
         return profile.get("user", None)
