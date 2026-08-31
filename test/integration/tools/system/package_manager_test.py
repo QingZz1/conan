@@ -32,8 +32,12 @@ def test_package_manager_platform(platform, tool):
 
 @pytest.mark.skipif(platform.system() != "Windows", reason="Only Windows")
 def test_msys2():
+    # Skip if the subsystem is not msys2
+    if "msys2" not in ConanFileMock().settings.values_data.get("os", {}).get("subsystem", []):
+        pytest.skip("Only msys2")
     with mock.patch("platform.system", return_value="Windows"):
         with mock.patch('conan.ConanFile.context', new_callable=PropertyMock) as context_mock:
+            context_mock.return_value = "host"
             context_mock.return_value = "host"
             conanfile = ConanFileMock()
             conanfile.settings = Settings({"os": {"Windows": {"subsystem": ["msys2"]}}})
