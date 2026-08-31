@@ -555,8 +555,8 @@ class ConfDefinition:
         Get the value of the conf name requested and convert it to the [type]-like passed.
         """
         pattern, name = self._split_pattern_name(conf_name)
-        return self._pattern_confs.get(pattern, Conf()).get(name, default=default,
-                                                            check_type=check_type, choices=choices)
+        conf = self._pattern_confs.get(pattern, Conf())
+        return conf.get(name, default=default, check_type=check_type, choices=choices)
 
     def show(self, fnpattern):
         """
