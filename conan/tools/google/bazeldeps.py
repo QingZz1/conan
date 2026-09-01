@@ -2,8 +2,6 @@ import os
 import re
 import textwrap
 
-from jinja2 import Template, StrictUndefined
-
 from conan.internal import check_duplicated_generator
 from conan.internal.model.dependencies import get_transitive_requires
 from conan.internal.model.pkg_type import PackageType
