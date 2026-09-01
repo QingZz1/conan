@@ -36,7 +36,7 @@ def detect_arch():
     elif "ppc64" in machine:
         return "ppc64"
     elif "ppc" in machine:
-        return "ppc32"
+        return "ppc"
     elif "mips64" in machine:
         return "mips64"
     elif "mips" in machine:
