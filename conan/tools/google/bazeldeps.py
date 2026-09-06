@@ -202,18 +202,22 @@ class _BazelDepBuildGenerator:
         cflags = [var.replace('"', '\\"') for var in cpp_info.cflags]
         return [f'"{flag}"' for flag in (cxxflags + cflags)]
 
-    def _relativize_path(self, path):
+    def _relativize_path(self, path, pattern=None):
         """
         Returns a relative path with regard to the package folder.
 
         :param path: absolute or relative path
+        :param pattern: regex pattern to match against the path
         :return: Unix-like path relative if matches to the given pattern.
                  Otherwise, it returns the original path.
         """
         if not path:
             return path
         path_ = path.replace("\\", "/").replace("/./", "/")
-        pattern_ = self._package_folder.replace("\\", "/").replace("/./", "/")
+        if pattern is None:
+            pattern_ = self._package_folder.replace("\\", "/").replace("/./", "/")
+        else:
+            pattern_ = pattern.replace("\\", "/").replace("/./", "/")
         match = re.match(pattern_, path_)
         if match:
             matching = match[0]
